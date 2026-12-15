@@ -24,7 +24,8 @@ function render() {
   list.forEach(p => {
     const card = document.createElement("article");
     card.className = "card";
-
+card.style.cursor = "pointer";
+card.onclick = () => openProduct(p);
     const photo = document.createElement("div");
     photo.className = "photo";
 
@@ -115,3 +116,40 @@ script.onerror = () => {
   }
 };
 document.body.appendChild(script);
+function openProduct(p) {
+  const price = p.price
+    ? (Number(String(p.price).replace(/,/g, "")) * 10).toLocaleString("fa-IR") + " ریال"
+    : "تماس بگیرید";
+
+  const detail = document.createElement("div");
+  detail.style.cssText = "position:fixed;inset:0;z-index:9999;background:white;padding:25px;overflow-y:auto;direction:rtl;text-align:right;";
+
+  const close = document.createElement("button");
+  close.textContent = "بستن ✕";
+  close.onclick = () => detail.remove();
+
+  const name = document.createElement("h2");
+  name.textContent = p.name;
+
+  const priceEl = document.createElement("h3");
+  priceEl.textContent = price;
+
+  const description = document.createElement("p");
+  description.textContent = p.description || "";
+
+  const fullDescription = document.createElement("p");
+  fullDescription.textContent = p.fullDescription || "";
+
+  detail.append(close, name);
+
+  if (p.image) {
+    const img = document.createElement("img");
+    img.src = p.image;
+    img.alt = p.name;
+    img.style.cssText = "width:100%;max-width:450px;object-fit:contain;";
+    detail.appendChild(img);
+  }
+
+  detail.append(priceEl, description, fullDescription);
+  document.body.appendChild(detail);
+}
