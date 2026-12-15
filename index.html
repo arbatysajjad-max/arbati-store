@@ -1,21 +1,133 @@
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-:root{--bg:#101b2d;--panel:#19283d;--muted:#b7c3d3;--text:#f8fafc;--accent:#f59e0b;--accent2:#fbbf24}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.8}
-.wrap{width:min(1100px,92%);margin:auto}.top{border-bottom:1px solid #34445a;background:#0c1626}.head{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--accent),#fde68a);display:grid;place-items:center;color:#172033;font-size:27px;font-weight:800}
-.brand h1{font-size:19px;margin:0}.brand p{font-size:12px;color:var(--muted);margin:0}.contact{background:var(--accent);color:#172033;text-decoration:none;padding:9px 16px;border-radius:12px;font-size:13px;font-weight:800}
-.hero{margin:32px 0;padding:36px;border:1px solid #34445a;border-radius:25px;background:radial-gradient(circle at 80% 20%,#704b16 0,transparent 34%),linear-gradient(120deg,#1c2c43,#111d30);display:flex;align-items:center;justify-content:space-between;gap:20px}
-.eyebrow{color:var(--accent2);font-size:12px;font-weight:700}.hero h2{font-size:clamp(27px,5vw,44px);line-height:1.45;margin:8px 0}.hero h2 em{font-style:normal;color:var(--accent)}
-.hero p,.contact-box p{color:var(--muted);margin:0}.hero-art{width:190px;height:160px;border-radius:24px;background:#24364e;display:grid;place-items:center;align-content:center;box-shadow:inset 0 0 35px #f59e0b22}
-.hero-art span{font-size:75px;color:#facc15}.hero-art small{font-size:10px;letter-spacing:3px;color:var(--muted)}.tools{display:grid;gap:14px;margin:28px 0}
-input{width:100%;padding:15px 18px;border:1px solid #40516a;border-radius:13px;background:#17263a;color:white;font:inherit;outline:none}input:focus{border-color:var(--accent)}
-.categories{display:flex;gap:8px;flex-wrap:wrap}.cat{border:1px solid #40516a;background:#19283d;color:#dbe5f1;border-radius:30px;padding:7px 15px;font:inherit;font-size:12px;cursor:pointer}.cat.active{background:var(--accent);border-color:var(--accent);color:#172033}
-.section-title{display:flex;align-items:end;justify-content:space-between;margin:32px 0 15px}.section-title h2,.contact-box h2{margin:3px 0;font-size:23px}.count{font-size:12px;color:var(--muted)}
-.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.card{background:var(--panel);border:1px solid #34445a;border-radius:18px;overflow:hidden}.photo{height:145px;background:linear-gradient(135deg,#2a3b52,#17263a);display:grid;place-items:center;font-size:48px;color:var(--accent)}.photo img{width:100%;height:100%;object-fit:cover}
-.info{padding:15px}.info h3{margin:0 0 5px;font-size:16px}.desc{color:var(--muted);font-size:12px;min-height:25px}.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}.price{font-weight:800;color:#fcd34d;font-size:14px}.stock{font-size:11px;color:#86efac}.out{color:#fca5a5}.empty{text-align:center;color:var(--muted);padding:25px}
-.contact-box{margin:40px 0;padding:28px 30px;border:1px solid #46566b;border-radius:20px;background:linear-gradient(110deg,#24364c,#17263a);display:flex;align-items:flex-start;justify-content:space-between;gap:24px}.contact-content{width:100%}.contact-mark{font-size:54px;color:#facc15}
-.contact-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:20px}.contact-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border:1px solid #46566b;border-radius:13px;background:#101e31;color:var(--text);text-decoration:none}.contact-row:hover{border-color:var(--accent)}
-.contact-label{font-size:12px;color:var(--muted)}.contact-row strong{font-size:14px}.call-hint{font-size:11px;font-weight:700;color:#172033;background:var(--accent);border-radius:8px;padding:3px 9px}
-.address-block{margin-top:18px;padding:15px;border-radius:13px;background:#101e31;border:1px solid #46566b}.address-block strong{color:var(--accent2)}.address-block p{margin:5px 0 10px}.map-link{display:inline-block;color:#fcd34d;font-size:13px;text-decoration:none}.map-link:hover{text-decoration:underline}
-footer{border-top:1px solid #34445a;padding:18px 0;color:#9eacc0;font-size:12px}
-@media(max-width:600px){.hero{padding:23px}.hero-art{width:100px;height:110px}.hero-art span{font-size:48px}.hero-art small{font-size:7px}.head{gap:8px}.brand h1{font-size:16px}.contact{padding:7px 10px}.contact-box{padding:20px}.contact-mark{font-size:40px}.contact-row{flex-wrap:wrap}}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#d92332">
+  <title>الکتریکی اربطی | فروشگاه لوازم الکتریکی</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">ا</span>
+        <span class="brand-copy">
+          <strong>الکتریکی اربطی</strong>
+          <small>فروشگاه لوازم الکتریکی</small>
+        </span>
+      </a>
+      <a class="header-call" href="tel:09143121127">
+        تماس با فروشگاه
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <span class="eyebrow">فروشگاه الکتریکی در گوگان</span>
+          <h1>
+            روشنایی خانه شما<br>
+            با <em>الکتریکی اربطی</em>
+          </h1>
+          <p>
+            انواع لوازم و تجهیزات الکتریکی را مشاهده کنید
+            و محصولات موردنظر خود را پیدا کنید.
+          </p>
+          <a class="hero-button" href="#shop">
+            مشاهده محصولات
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="shop-section container" id="shop">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">ویترین فروشگاه</span>
+          <h2>محصولات فروشگاه</h2>
+          <p>محصول موردنظر خود را جست‌وجو کنید.</p>
+        </div>
+
+        <div class="product-count">
+          <span id="count">۰</span>
+          <small>محصول</small>
+        </div>
+      </div>
+
+      <div class="catalog-tools">
+        <label class="search-box" for="search">
+          <span>⌕</span>
+          <input
+            id="search"
+            type="search"
+            placeholder="نام محصول را جست‌وجو کنید..."
+            autocomplete="off"
+          >
+        </label>
+
+        <div class="category-area">
+          <span class="tool-label">دسته‌بندی محصولات</span>
+          <div id="categories" class="categories"></div>
+        </div>
+      </div>
+
+      <div id="products" class="products-grid" aria-live="polite"></div>
+
+      <div id="empty" class="empty-state" hidden>
+        <h3>محصولی پیدا نشد!</h3>
+        <p>لطفاً عبارت جست‌وجو را تغییر دهید.</p>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <div class="container contact-inner">
+        <div class="contact-intro">
+          <span class="eyebrow">ارتباط با ما</span>
+          <h2>با ما در تماس باشید</h2>
+          <p>برای اطلاع از موجودی و قیمت محصولات تماس بگیرید.</p>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-item">
+            <strong>تلفن ثابت</strong>
+            <a href="tel:04134521517" dir="ltr">04134521517</a>
+          </div>
+
+          <div class="contact-item">
+            <strong>شماره همراه اول</strong>
+            <a href="tel:09143121127" dir="ltr">09143121127</a>
+          </div>
+
+          <div class="contact-item">
+            <strong>شماره همراه دوم</strong>
+            <a href="tel:09143050471" dir="ltr">09143050471</a>
+          </div>
+
+          <div class="contact-item">
+            <strong>آدرس فروشگاه</strong>
+            <p>
+              آذربایجان شرقی، گوگان، ابتدای خیابان معلم
+              از طرف بلوار
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong>الکتریکی اربطی</strong>
+      <span>گوگان، آذربایجان شرقی</span>
+      <span>تمامی حقوق محفوظ است.</span>
+    </div>
+  </footer>
+
+</body>
+</html>
