@@ -53,14 +53,7 @@ function render() {
     const photo = document.createElement("div");
     photo.className = "photo";
 
-    if (p.image) {
-      const img = document.createElement("img");
-      img.src = p.image;
-      img.alt = p.name;
-      photo.appendChild(img);
-    } else {
-      photo.textContent = "⚡";
-    }
+    photo.textContent
 
     const info = document.createElement("div");
     info.className = "info";
