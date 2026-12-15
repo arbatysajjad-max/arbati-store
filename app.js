@@ -118,39 +118,79 @@ script.onerror = () => {
 document.body.appendChild(script);
 function openProduct(p) {
   const price = p.price
-    ? (Number(String(p.price).replace(/,/g, "")) * 10).toLocaleString("fa-IR") + " ریال"
+    ? (Number(String(p.price).replace(/,/g, "")) * 10)
+        .toLocaleString("fa-IR") + " ریال"
     : "تماس بگیرید";
 
   const detail = document.createElement("div");
-  detail.style.cssText = "position:fixed;inset:0;z-index:9999;background:white;padding:25px;overflow-y:auto;direction:rtl;text-align:right;";
+  detail.style.cssText = `
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #f5f5f5;
+    padding: 20px;
+    overflow-y: auto;
+    direction: rtl;
+    text-align: right;
+  `;
+
+  const content = document.createElement("div");
+  content.style.cssText = `
+    max-width: 650px;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+  `;
 
   const close = document.createElement("button");
-  close.textContent = "بستن ✕";
+  close.textContent = "✕ بستن";
+  close.style.cssText = "padding:10px 20px; cursor:pointer;";
   close.onclick = () => detail.remove();
+
+  const img = document.createElement("img");
+  img.alt = p.name;
+  img.style.cssText = `
+    display: block;
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    margin: 20px auto;
+  `;
+
+  if (p.image) {
+    img.src = p.image;
+  } else {
+    img.style.display = "none";
+  }
 
   const name = document.createElement("h2");
   name.textContent = p.name;
 
   const priceEl = document.createElement("h3");
   priceEl.textContent = price;
+  priceEl.style.color = "#d71920";
 
-  const description = document.createElement("p");
-  description.textContent = p.description || "";
+  const stock = document.createElement("p");
+  stock.textContent = "وضعیت: " + (p.stock || "موجود");
 
-  const fullDescription = document.createElement("p");
-  fullDescription.textContent = p.fullDescription || "";
+  const descTitle = document.createElement("h3");
+  descTitle.textContent = "توضیحات محصول";
 
-  detail.append(close, name);
+  const desc = document.createElement("p");
+  desc.textContent = p.description || "توضیحی ثبت نشده است.";
 
-  if (p.image) {
-    const img = document.createElement("img");
-    img.src = p.image;
-    img.alt = p.name;
-    img.style.cssText = "width:100%;max-width:450px;object-fit:contain;";
-    detail.appendChild(img);
-  }
+  const fullTitle = document.createElement("h3");
+  fullTitle.textContent = "مشخصات کامل";
 
-  detail.append(priceEl, description, fullDescription);
+  const fullDesc = document.createElement("p");
+  fullDesc.textContent = p.fullDescription || "مشخصات بیشتری ثبت نشده است.";
+
+  content.append(
+    close, img, name, priceEl, stock,
+    descTitle, desc, fullTitle, fullDesc
+  );
+
+  detail.appendChild(content);
   document.body.appendChild(detail);
 }
-
