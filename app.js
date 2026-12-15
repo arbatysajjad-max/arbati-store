@@ -52,7 +52,7 @@ function render() {
 
     const price = document.createElement("span");
     price.className = "price";
-    price.textContent = p.price || "تماس بگیرید";
+  price.textContent = p.price ? Number(p.price).toLocaleString("fa-IR") + " ریال" : "تماس بگیرید";
 
     const stock = document.createElement("span");
     stock.className = "stock";
