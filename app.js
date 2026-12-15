@@ -118,7 +118,7 @@ script.onerror = () => {
 document.body.appendChild(script);
 function openProduct(p) {
   const price = p.price
-    ? (Number(String(p.price).replace(/,/g, "")) * 10)
+Number(String(p.price).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٬,،]/g, "").trim()) * 10
         .toLocaleString("fa-IR") + " ریال"
     : "تماس بگیرید";
 
