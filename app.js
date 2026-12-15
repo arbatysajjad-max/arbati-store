@@ -9,7 +9,14 @@ const emptyEl = document.getElementById("empty");
 
 let PRODUCTS = [];
 let active = "همه";
+function setProductImage(img, url, fallback) {
+  img.onerror = () => {
+    img.remove();
+    if (fallback) fallback();
+  };
 
+  img.src = String(url || "").trim();
+}
 function toEnglishNumber(value) {
   return String(value ?? "")
     .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
