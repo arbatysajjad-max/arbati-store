@@ -161,11 +161,7 @@ function openProduct(p) {
   img.alt = p.name;
   img.style.cssText = "display:block;width:100%;max-height:350px;object-fit:contain;margin:20px auto;";
 
-  if (p.image) {
-    img.src = p.image;
-  } else {
-    img.style.display = "none";
-  }
+  img.style.display
 
   const name = document.createElement("h2");
   name.textContent = p.name;
