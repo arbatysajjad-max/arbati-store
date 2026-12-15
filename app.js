@@ -1,3 +1,4 @@
+
 const API_URL = "https://script.google.com/macros/s/AKfycby3XDt5t7JXcicmD4qLDejJNiXrucC8dqpZQJC8XOGvZVHzdr0BkvtQAugREO87BGc/exec";
 
 const productsEl = document.getElementById("products");
@@ -8,6 +9,21 @@ const emptyEl = document.getElementById("empty");
 
 let PRODUCTS = [];
 let active = "همه";
+
+function toEnglishNumber(value) {
+  return String(value ?? "")
+    .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+    .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[٬,،]/g, "")
+    .trim();
+}
+
+function formatPrice(value) {
+  const number = Number(toEnglishNumber(value));
+  return value && Number.isFinite(number)
+    ? (number * 10).toLocaleString("fa-IR") + " ریال"
+    : "تماس بگیرید";
+}
 
 function render() {
   if (!productsEl) return;
@@ -24,8 +40,9 @@ function render() {
   list.forEach(p => {
     const card = document.createElement("article");
     card.className = "card";
-card.style.cursor = "pointer";
-card.onclick = () => openProduct(p);
+    card.style.cursor = "pointer";
+    card.onclick = () => openProduct(p);
+
     const photo = document.createElement("div");
     photo.className = "photo";
 
@@ -53,7 +70,7 @@ card.onclick = () => openProduct(p);
 
     const price = document.createElement("span");
     price.className = "price";
- price.textContent = p.price ? (Number(p.price.replace(/,/g, "")) * 10).toLocaleString("fa-IR") + " ریال" : "تماس بگیرید";
+    price.textContent = formatPrice(p.price);
 
     const stock = document.createElement("span");
     stock.className = "stock";
@@ -66,14 +83,25 @@ card.onclick = () => openProduct(p);
   });
 
   if (countEl) countEl.textContent = list.length + " محصول";
-  if (emptyEl) emptyEl.hidden = list.length !== 0;
+  if (emptyEl) {
+    emptyEl.hidden = list.length !== 0;
+    emptyEl.textContent = "محصولی پیدا نشد.";
+  }
 }
 
 function showProducts(data) {
+  if (!Array.isArray(data)) {
+    throw new Error("داده محصولات معتبر نیست");
+  }
+
   PRODUCTS = data.map(p => ({
     ...p,
-    stock: p.availability || "موجود"
-  }));
+    name: String(p.name || ""),
+    category: String(p.category || ""),
+    description: String(p.description || ""),
+    fullDescription: String(p.fullDescription || ""),
+    stock: String(p.availability || "موجود")
+  })).filter(p => p.name.trim() !== "");
 
   if (catsEl) {
     catsEl.innerHTML = "";
@@ -102,61 +130,36 @@ function showProducts(data) {
 }
 
 window.receiveArbatiProducts = function(data) {
-  showProducts(data);
-};
-
-if (searchEl) searchEl.addEventListener("input", render);
-
-const script = document.createElement("script");
-script.src = API_URL + "?callback=receiveArbatiProducts";
-script.onerror = () => {
-  if (emptyEl) {
-    emptyEl.hidden = false;
-    emptyEl.textContent = "بارگذاری محصولات ناموفق بود. دوباره تلاش کنید.";
+  try {
+    showProducts(data);
+  } catch (error) {
+    console.error(error);
+    if (emptyEl) {
+      emptyEl.hidden = false;
+      emptyEl.textContent = "دریافت اطلاعات محصولات با مشکل روبه‌رو شد.";
+    }
   }
 };
-document.body.appendChild(script);
-function openProduct(p) {
-  const price = p.price
-Number(String(p.price).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٬,،]/g, "").trim()) * 10
-        .toLocaleString("fa-IR") + " ریال"
-    : "تماس بگیرید";
 
+if (searchEl) {
+  searchEl.addEventListener("input", render);
+}
+
+function openProduct(p) {
   const detail = document.createElement("div");
-  detail.style.cssText = `
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: #f5f5f5;
-    padding: 20px;
-    overflow-y: auto;
-    direction: rtl;
-    text-align: right;
-  `;
+  detail.style.cssText = "position:fixed;inset:0;z-index:9999;background:#f5f5f5;padding:20px;overflow-y:auto;direction:rtl;text-align:right;";
 
   const content = document.createElement("div");
-  content.style.cssText = `
-    max-width: 650px;
-    margin: 20px auto;
-    background: white;
-    padding: 20px;
-    border-radius: 16px;
-  `;
+  content.style.cssText = "max-width:650px;margin:20px auto;background:white;padding:20px;border-radius:16px;";
 
   const close = document.createElement("button");
   close.textContent = "✕ بستن";
-  close.style.cssText = "padding:10px 20px; cursor:pointer;";
+  close.style.cssText = "padding:10px 20px;cursor:pointer;";
   close.onclick = () => detail.remove();
 
   const img = document.createElement("img");
   img.alt = p.name;
-  img.style.cssText = `
-    display: block;
-    width: 100%;
-    max-height: 350px;
-    object-fit: contain;
-    margin: 20px auto;
-  `;
+  img.style.cssText = "display:block;width:100%;max-height:350px;object-fit:contain;margin:20px auto;";
 
   if (p.image) {
     img.src = p.image;
@@ -167,12 +170,12 @@ Number(String(p.price).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d
   const name = document.createElement("h2");
   name.textContent = p.name;
 
-  const priceEl = document.createElement("h3");
-  priceEl.textContent = price;
-  priceEl.style.color = "#d71920";
+  const price = document.createElement("h3");
+  price.textContent = formatPrice(p.price);
+  price.style.color = "#d71920";
 
   const stock = document.createElement("p");
-  stock.textContent = "وضعیت: " + (p.stock || "موجود");
+  stock.textContent = "وضعیت: " + p.stock;
 
   const descTitle = document.createElement("h3");
   descTitle.textContent = "توضیحات محصول";
@@ -186,11 +189,19 @@ Number(String(p.price).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d
   const fullDesc = document.createElement("p");
   fullDesc.textContent = p.fullDescription || "مشخصات بیشتری ثبت نشده است.";
 
-  content.append(
-    close, img, name, priceEl, stock,
-    descTitle, desc, fullTitle, fullDesc
-  );
-
+  content.append(close, img, name, price, stock, descTitle, desc, fullTitle, fullDesc);
   detail.appendChild(content);
   document.body.appendChild(detail);
 }
+
+const script = document.createElement("script");
+script.src = API_URL + "?callback=receiveArbatiProducts";
+
+script.onerror = () => {
+  if (emptyEl) {
+    emptyEl.hidden = false;
+    emptyEl.textContent = "بارگذاری محصولات ناموفق بود. دوباره تلاش کنید.";
+  }
+};
+
+document.body.appendChild(script);
