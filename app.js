@@ -153,3 +153,4 @@ function openProduct(p) {
   detail.append(priceEl, description, fullDescription);
   document.body.appendChild(detail);
 }
+
