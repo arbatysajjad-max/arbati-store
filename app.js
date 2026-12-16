@@ -10,7 +10,6 @@ const emptyEl = document.getElementById("empty");
 let PRODUCTS = [];
 let active = "همه";
 
-// تبدیل اعداد فارسی و عربی به انگلیسی
 function toEnglishNumber(value) {
   return String(value ?? "")
     .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
@@ -19,62 +18,76 @@ function toEnglishNumber(value) {
     .trim();
 }
 
-// نمایش قیمت به ریال
 function formatPrice(value) {
   const number = Number(toEnglishNumber(value));
 
-  return value && Number.isFinite(number)
-    ? (number * 10).toLocaleString("fa-IR") + " ریال"
-    : "تماس بگیرید";
+  if (value === "" || value == null || !Number.isFinite(number)) {
+    return "تماس بگیرید";
+  }
+
+  return (number * 10).toLocaleString("fa-IR") + " ریال";
 }
 
-// تبدیل لینک گوگل‌درایو به لینک مستقیم نمایش عکس
 function getImageUrl(value) {
   const url = String(value || "").trim();
 
   if (!url) return "";
 
-  const match = url.match(/\/file\/d\/([^/]+)/) ||
+  const match = url.match(/\/file\/d\/([^/?]+)/) ||
                 url.match(/[?&]id=([^&]+)/);
 
   if (match) {
     return "https://drive.google.com/uc?export=view&id=" +
-      encodeURIComponent(match[1]);
+      encodeURIComponent(match[1] || match[2]);
   }
 
   return url;
 }
 
-// نمایش عکس همراه با تصویر جایگزین در صورت خطا
 function setProductImage(img, url, fallback) {
+  const imageUrl = getImageUrl(url);
+
+  if (!imageUrl) {
+    fallback();
+    return;
+  }
+
+  img.onload = () => {
+    img.classList.add("loaded");
+  };
+
   img.onerror = () => {
     img.onerror = null;
     img.remove();
-    if (fallback) fallback();
+    fallback();
   };
 
-  img.src = getImageUrl(url);
+  img.src = imageUrl;
 }
 
-// ساخت کارت محصول
 function createProductCard(p) {
   const card = document.createElement("article");
   card.className = "card";
   card.style.cursor = "pointer";
-  card.onclick = () => openProduct(p);
+  card.addEventListener("click", () => openProduct(p));
 
   const photo = document.createElement("div");
   photo.className = "photo";
+  photo.textContent = "⚡";
 
   if (p.image) {
     const img = document.createElement("img");
     img.alt = p.name;
+    img.loading = "lazy";
+    img.style.width = "100%";
+    img.style.height = "190px";
+    img.style.objectFit = "contain";
+
     setProductImage(img, p.image, () => {
       photo.textContent = "⚡";
     });
+
     photo.appendChild(img);
-  } else {
-    photo.textContent = "⚡";
   }
 
   const info = document.createElement("div");
@@ -85,7 +98,7 @@ function createProductCard(p) {
 
   const desc = document.createElement("div");
   desc.className = "desc";
-  desc.textContent = p.description;
+  desc.textContent = p.description || "";
 
   const bottom = document.createElement("div");
   bottom.className = "bottom";
@@ -105,21 +118,18 @@ function createProductCard(p) {
   return card;
 }
 
-// نمایش محصولات
 function render() {
   if (!productsEl) return;
 
-  const q = searchEl
-    ? searchEl.value.trim().toLowerCase()
-    : "";
+  const q = searchEl ? searchEl.value.trim().toLowerCase() : "";
 
   const list = PRODUCTS.filter(p => {
     const matchesCategory =
       active === "همه" || p.category === active;
 
-    const searchableText =
-      (p.name + " " + p.description + " " + p.fullDescription)
-        .toLowerCase();
+    const searchableText = (
+      p.name + " " + p.description + " " + p.fullDescription
+    ).toLowerCase();
 
     return matchesCategory && searchableText.includes(q);
   });
@@ -131,16 +141,14 @@ function render() {
   });
 
   if (countEl) {
-    countEl.textContent = list.length.toLocaleString("fa-IR") + " محصول";
+    countEl.textContent = list.length.toLocaleString("fa-IR");
   }
 
   if (emptyEl) {
     emptyEl.hidden = list.length !== 0;
-    emptyEl.textContent = "محصولی پیدا نشد.";
   }
 }
 
-// ساخت دسته‌بندی‌ها
 function createCategories() {
   if (!catsEl) return;
 
@@ -153,31 +161,21 @@ function createCategories() {
 
   categories.forEach(category => {
     const button = document.createElement("button");
-    button.className = "cat";
+    button.className =
+      category === active ? "active" : "";
+
     button.textContent = category;
 
-    if (category === active) {
-      button.classList.add("active");
-    }
-
-    button.onclick = () => {
+    button.addEventListener("click", () => {
       active = category;
-
-      catsEl.querySelectorAll("button").forEach(btn => {
-        btn.classList.toggle(
-          "active",
-          btn.textContent === category
-        );
-      });
-
+      createCategories();
       render();
-    };
+    });
 
     catsEl.appendChild(button);
   });
 }
 
-// دریافت اطلاعات از گوگل‌شیت
 function showProducts(data) {
   if (!Array.isArray(data)) {
     throw new Error("اطلاعات محصولات معتبر نیست.");
@@ -186,63 +184,69 @@ function showProducts(data) {
   PRODUCTS = data.map(p => ({
     name: String(p.name || "").trim(),
     category: String(p.category || "").trim(),
-    price: String(p.price || "").trim(),
+    price: p.price,
     stock: String(p.availability || "موجود").trim(),
     image: String(p.image || "").trim(),
     description: String(p.description || "").trim(),
     fullDescription: String(p.fullDescription || "").trim()
-  })).filter(p => p.name !== "");
+  })).filter(p => p.name);
 
   createCategories();
   render();
+
+  if (countEl) {
+    countEl.textContent = PRODUCTS.length.toLocaleString("fa-IR");
+  }
 }
 
-// دریافت پاسخ JSONP
 window.receiveArbatiProducts = function(data) {
   try {
     showProducts(data);
   } catch (error) {
-    console.error("خطا در اطلاعات محصولات:", error);
+    console.error(error);
+
+    if (countEl) {
+      countEl.textContent = "خطا در اطلاعات";
+    }
 
     if (emptyEl) {
       emptyEl.hidden = false;
-      emptyEl.textContent =
-        "دریافت اطلاعات محصولات با مشکل روبه‌رو شد.";
+      emptyEl.textContent = "اطلاعات محصولات قابل خواندن نیست.";
     }
   }
 };
 
-// جست‌وجوی محصولات
 if (searchEl) {
   searchEl.addEventListener("input", render);
 }
 
-// نمایش جزئیات محصول
 function openProduct(p) {
   const detail = document.createElement("div");
 
   detail.style.cssText =
     "position:fixed;inset:0;z-index:9999;" +
-    "background:#f5f5f5;padding:20px;" +
-    "overflow-y:auto;direction:rtl;text-align:right;";
+    "background:#0009;padding:15px;overflow-y:auto;" +
+    "display:flex;align-items:center;justify-content:center;";
 
   const content = document.createElement("div");
 
   content.style.cssText =
-    "max-width:650px;margin:20px auto;" +
-    "background:white;padding:20px;border-radius:16px;";
+    "width:100%;max-width:550px;max-height:90vh;" +
+    "overflow-y:auto;background:white;padding:22px;" +
+    "border-radius:16px;direction:rtl;";
 
   const close = document.createElement("button");
   close.textContent = "✕ بستن";
   close.style.cssText =
-    "padding:10px 20px;cursor:pointer;";
+    "background:#d92332;color:white;border:0;" +
+    "padding:9px 18px;border-radius:8px;cursor:pointer;";
   close.onclick = () => detail.remove();
 
   const img = document.createElement("img");
   img.alt = p.name;
   img.style.cssText =
-    "display:block;width:100%;max-height:350px;" +
-    "object-fit:contain;margin:20px auto;";
+    "display:block;width:100%;height:250px;" +
+    "object-fit:contain;margin:15px auto;";
 
   if (p.image) {
     setProductImage(img, p.image, () => {
@@ -257,24 +261,19 @@ function openProduct(p) {
 
   const price = document.createElement("h3");
   price.textContent = formatPrice(p.price);
-  price.style.color = "#d71920";
+  price.style.color = "#d92332";
 
   const stock = document.createElement("p");
   stock.textContent = "وضعیت: " + p.stock;
 
-  const descTitle = document.createElement("h3");
-  descTitle.textContent = "توضیحات محصول";
+  const description = document.createElement("p");
+  description.textContent =
+    "توضیحات: " + (p.description || "ثبت نشده است.");
 
-  const desc = document.createElement("p");
-  desc.textContent =
-    p.description || "توضیحی ثبت نشده است.";
-
-  const fullTitle = document.createElement("h3");
-  fullTitle.textContent = "مشخصات کامل";
-
-  const fullDesc = document.createElement("p");
-  fullDesc.textContent =
-    p.fullDescription || "مشخصات بیشتری ثبت نشده است.";
+  const fullDescription = document.createElement("p");
+  fullDescription.textContent =
+    "مشخصات کامل: " +
+    (p.fullDescription || "ثبت نشده است.");
 
   content.append(
     close,
@@ -282,27 +281,31 @@ function openProduct(p) {
     name,
     price,
     stock,
-    descTitle,
-    desc,
-    fullTitle,
-    fullDesc
+    description,
+    fullDescription
   );
 
   detail.appendChild(content);
+
+  detail.addEventListener("click", event => {
+    if (event.target === detail) detail.remove();
+  });
+
   document.body.appendChild(detail);
 }
 
-// دریافت محصولات از Apps Script
 const script = document.createElement("script");
-
-script.src =
-  API_URL + "?callback=receiveArbatiProducts";
+script.src = API_URL + "?callback=receiveArbatiProducts";
 
 script.onerror = () => {
+  if (countEl) {
+    countEl.textContent = "خطا در دریافت محصولات";
+  }
+
   if (emptyEl) {
     emptyEl.hidden = false;
     emptyEl.textContent =
-      "بارگذاری محصولات ناموفق بود. دوباره تلاش کنید.";
+      "اتصال به منبع محصولات برقرار نشد.";
   }
 };
 
