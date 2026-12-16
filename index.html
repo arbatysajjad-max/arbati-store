@@ -4,130 +4,493 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#d92332">
+
   <title>الکتریکی اربطی | فروشگاه لوازم الکتریکی</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+
+  <meta name="description" content="فروش انواع لوازم و تجهیزات الکتریکی در گوگان، الکتریکی اربطی.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f5f7fa;
+      color: #202b3c;
+      line-height: 1.8;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1150px, 92%);
+      margin: auto;
+    }
+
+    /* سربرگ */
+
+    header {
+      background: #10243b;
+      color: white;
+      padding: 16px 0;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+      color: #ffc928;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #ffc928;
+    }
+
+    /* معرفی فروشگاه */
+
+    .hero {
+      background: linear-gradient(135deg, #10243b, #214b70);
+      color: white;
+      padding: 85px 0;
+    }
+
+    .hero-content {
+      display: flex;
+      align-items: center;
+      min-height: 230px;
+    }
+
+    .eyebrow {
+      color: #f2ad19;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 45px);
+      line-height: 1.7;
+      margin: 12px 0;
+    }
+
+    .hero h1 em {
+      color: #ffc928;
+      font-style: normal;
+    }
+
+    .hero p {
+      color: #e2eaf2;
+      margin-bottom: 25px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      background: #ffc928;
+      color: #17283b;
+      padding: 11px 25px;
+      border-radius: 9px;
+      font-weight: bold;
+    }
+
+    /* فروشگاه */
+
+    .shop-section {
+      padding-top: 55px;
+      padding-bottom: 65px;
+    }
+
+    .section-header {
+      margin-bottom: 25px;
+    }
+
+    .section-header h2 {
+      font-size: 27px;
+      margin-top: 5px;
+    }
+
+    .section-header p {
+      color: #718096;
+      font-size: 14px;
+    }
+
+    /* جست‌وجو */
+
+    .shop-tools {
+      background: white;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 3px 15px rgba(0,0,0,.05);
+      margin-bottom: 25px;
+    }
+
+    #search {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #dce3eb;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+
+    #search:focus {
+      border-color: #e8a900;
+    }
+
+    .categories {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 17px;
+    }
+
+    .cat {
+      background: #edf1f5;
+      color: #34445a;
+      border: none;
+      padding: 8px 17px;
+      border-radius: 20px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .cat.active {
+      background: #10243b;
+      color: white;
+    }
+
+    /* عنوان محصولات */
+
+    .products-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-weight: bold;
+    }
+
+    #count {
+      color: #7b8797;
+      font-size: 13px;
+    }
+
+    /* شبکه محصولات */
+
+    .products-grid,
+    #products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: 0 3px 15px rgba(0,0,0,.06);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 7px 22px rgba(0,0,0,.1);
+    }
+
+    .photo {
+      height: 190px;
+      background: #eef2f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 45px;
+      color: #d99d00;
+    }
+
+    .photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 10px;
+    }
+
+    .info {
+      padding: 15px;
+    }
+
+    .info h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .desc {
+      color: #7a8796;
+      font-size: 13px;
+      min-height: 25px;
+    }
+
+    .bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .price {
+      color: #d71920;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .stock {
+      color: #18864b;
+      font-size: 12px;
+    }
+
+    #empty {
+      text-align: center;
+      padding: 35px;
+      color: #7b8797;
+      background: white;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+
+    /* تماس با ما */
+
+    .contact-section {
+      background: #eaf0f6;
+      padding: 45px 0;
+    }
+
+    .contact-section h2 {
+      margin-bottom: 15px;
+    }
+
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+    }
+
+    .contact-item {
+      background: white;
+      padding: 17px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #10243b;
+    }
+
+    /* پایین صفحه */
+
+    footer {
+      background: #10243b;
+      color: white;
+      text-align: center;
+      padding: 22px 10px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 55px 0;
+      }
+
+      .header-content {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .products-grid,
+      #products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .photo {
+        height: 145px;
+      }
+
+      .info {
+        padding: 11px;
+      }
+
+      .info h3 {
+        font-size: 14px;
+      }
+
+      .price {
+        font-size: 12px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#">
-        <span class="brand-mark">ا</span>
-        <span class="brand-copy">
-          <strong>الکتریکی اربطی</strong>
-          <small>فروشگاه لوازم الکتریکی</small>
-        </span>
-      </a>
-      <a class="header-call" href="tel:09143121127">
-        تماس با فروشگاه
-      </a>
+  <header>
+    <div class="container header-content">
+
+      <div class="logo">⚡ الکتریکی اربطی</div>
+
+      <nav>
+        <a href="#home">خانه</a>
+        <a href="#shop">محصولات</a>
+        <a href="#contact">تماس با ما</a>
+      </nav>
+
     </div>
   </header>
 
   <main>
-    <section class="hero">
+
+    <section class="hero" id="home">
       <div class="container hero-content">
+
         <div class="hero-text">
-          <span class="eyebrow">فروشگاه الکتریکی در گوگان</span>
+
+          <span class="eyebrow">
+            فروشگاه الکتریکی در گوگان
+          </span>
+
           <h1>
             روشنایی خانه شما<br>
             با <em>الکتریکی اربطی</em>
           </h1>
+
           <p>
             انواع لوازم و تجهیزات الکتریکی را مشاهده کنید
             و محصولات موردنظر خود را پیدا کنید.
           </p>
+
           <a class="hero-button" href="#shop">
             مشاهده محصولات
           </a>
+
         </div>
+
       </div>
     </section>
 
     <section class="shop-section container" id="shop">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">ویترین فروشگاه</span>
-          <h2>محصولات فروشگاه</h2>
-          <p>محصول موردنظر خود را جست‌وجو کنید.</p>
-        </div>
 
-        <div class="product-count">
-          <span id="count">۰</span>
-          <small>محصول</small>
-        </div>
+      <div class="section-header">
+
+        <span class="eyebrow">فروشگاه ما</span>
+
+        <h2>محصولات الکتریکی اربطی</h2>
+
+        <p>
+          محصولات موردنظر خود را جست‌وجو و انتخاب کنید.
+        </p>
+
       </div>
 
-      <div class="catalog-tools">
-        <label class="search-box" for="search">
-          <span>⌕</span>
-          <input
-            id="search"
-            type="search"
-            placeholder="نام محصول را جست‌وجو کنید..."
-            autocomplete="off"
-          >
-        </label>
+      <div class="shop-tools">
 
-        <div class="category-area">
-          <span class="tool-label">دسته‌بندی محصولات</span>
-          <div id="categories" class="categories"></div>
-        </div>
+        <input
+          type="search"
+          id="search"
+          placeholder="جست‌وجوی نام محصول..."
+          autocomplete="off"
+        >
+
+        <div id="categories" class="categories"></div>
+
       </div>
 
-      <div id="products" class="products-grid" aria-live="polite"></div>
+      <div class="products-heading">
 
-      <div id="empty" class="empty-state" hidden>
-        <h3>محصولی پیدا نشد!</h3>
-        <p>لطفاً عبارت جست‌وجو را تغییر دهید.</p>
+        <span>همه محصولات</span>
+
+        <span id="count">در حال دریافت محصولات...</span>
+
       </div>
+
+      <div id="products" class="products-grid"></div>
+
+      <div id="empty" hidden>
+        محصولی پیدا نشد.
+      </div>
+
     </section>
 
-    <section class="contact-section">
-      <div class="container contact-inner">
-        <div class="contact-intro">
-          <span class="eyebrow">ارتباط با ما</span>
-          <h2>با ما در تماس باشید</h2>
-          <p>برای اطلاع از موجودی و قیمت محصولات تماس بگیرید.</p>
-        </div>
+    <section class="contact-section" id="contact">
 
-        <div class="contact-card">
+      <div class="container">
+
+        <h2>تماس با الکتریکی اربطی</h2>
+
+        <div class="contact-info">
+
           <div class="contact-item">
             <strong>تلفن ثابت</strong>
-            <a href="tel:04134521517" dir="ltr">04134521517</a>
+            <a href="tel:04134521517">04134521517</a>
           </div>
 
           <div class="contact-item">
-            <strong>شماره همراه اول</strong>
-            <a href="tel:09143121127" dir="ltr">09143121127</a>
+            <strong>شماره تماس اول</strong>
+            <a href="tel:09143121127">09143121127</a>
           </div>
 
           <div class="contact-item">
-            <strong>شماره همراه دوم</strong>
-            <a href="tel:09143050471" dir="ltr">09143050471</a>
+            <strong>شماره تماس دوم</strong>
+            <a href="tel:09143050471">09143050471</a>
           </div>
 
           <div class="contact-item">
             <strong>آدرس فروشگاه</strong>
-            <p>
-              آذربایجان شرقی، گوگان، ابتدای خیابان معلم
-              از طرف بلوار
-            </p>
+            آذربایجان شرقی، گوگان، ابتدای خیابان معلم از طرف بلوار
           </div>
+
         </div>
+
       </div>
+
     </section>
+
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <strong>الکتریکی اربطی</strong>
-      <span>گوگان، آذربایجان شرقی</span>
-      <span>تمامی حقوق محفوظ است.</span>
-    </div>
+  <footer>
+    © تمامی حقوق برای الکتریکی اربطی محفوظ است.
   </footer>
+
+  <script src="app.js" defer></script>
 
 </body>
 </html>
