@@ -4,544 +4,130 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>الکتریکی اربطی | فروش تجهیزات برق</title>
-  <meta name="description" content="فروش انواع لوازم و تجهیزات الکتریکی در الکتریکی اربطی">
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Tahoma, Arial, sans-serif;
-      background: #f5f5f5;
-      color: #171717;
-      line-height: 1.8;
-    }
-
-    header {
-      background: #171717;
-      color: white;
-      padding: 22px 15px;
-      text-align: center;
-      border-bottom: 5px solid #d71920;
-    }
-
-    header h1 {
-      font-size: 27px;
-      color: white;
-    }
-
-    header h1 span {
-      color: #ed252c;
-    }
-
-    header p {
-      color: #ddd;
-      margin-top: 5px;
-      font-size: 13px;
-    }
-
-    .hero {
-      background: #d71920;
-      color: white;
-      text-align: center;
-      padding: 35px 15px;
-    }
-
-    .hero h2 {
-      font-size: 23px;
-      margin-bottom: 8px;
-    }
-
-    .hero p {
-      font-size: 14px;
-    }
-
-    .container {
-      max-width: 1150px;
-      margin: auto;
-      padding: 20px 14px;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: 22px;
-      margin: 12px 0 20px;
-    }
-
-    .section-title span {
-      color: #d71920;
-    }
-
-    .search {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid #ddd;
-      border-radius: 10px;
-      font-size: 15px;
-      outline: none;
-      margin-bottom: 15px;
-      background: white;
-    }
-
-    .search:focus {
-      border-color: #d71920;
-    }
-
-    #categories {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-
-    .cat {
-      background: white;
-      border: 1px solid #ddd;
-      color: #222;
-      border-radius: 20px;
-      padding: 8px 16px;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .cat.active,
-    .cat:hover {
-      background: #d71920;
-      color: white;
-      border-color: #d71920;
-    }
-
-    .count {
-      margin-bottom: 14px;
-      color: #666;
-      font-size: 13px;
-    }
-
-    #products {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: white;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid #eee;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 5px 18px #00000012;
-    }
-
-    .photo {
-      height: 175px;
-      background: #f1f1f1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #d71920;
-      font-size: 42px;
-      overflow: hidden;
-    }
-
-    .photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .info {
-      padding: 13px;
-    }
-
-    .info h3 {
-      font-size: 15px;
-      margin-bottom: 6px;
-    }
-
-    .desc {
-      color: #777;
-      font-size: 12px;
-      min-height: 38px;
-    }
-
-    .bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 5px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-
-    .price {
-      color: #d71920;
-      font-weight: bold;
-      font-size: 13px;
-    }
-
-    .stock {
-      background: #eee;
-      padding: 3px 8px;
-      border-radius: 20px;
-      font-size: 11px;
-    }
-
-    #empty {
-      text-align: center;
-      color: #777;
-      padding: 30px 10px;
-    }
-
-    .contact {
-      background: #171717;
-      color: white;
-      text-align: center;
-      padding: 30px 15px;
-      margin-top: 35px;
-    }
-
-    .contact h2 {
-      color: #ed252c;
-      margin-bottom: 12px;
-    }
-
-    .contact p {
-      margin: 6px 0;
-      font-size: 14px;
-    }
-
-    .contact a {
-      color: white;
-      text-decoration: none;
-    }
-
-    footer {
-      background: #0c0c0c;
-      color: #aaa;
-      text-align: center;
-      padding: 13px;
-      font-size: 12px;
-    }
-
-    @media (max-width: 500px) {
-      header h1 {
-        font-size: 22px;
-      }
-
-      .hero h2 {
-        font-size: 19px;
-      }
-
-      #products {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .photo {
-        height: 135px;
-      }
-
-      .info {
-        padding: 10px;
-      }
-    }
-  </style>
+  <meta name="theme-color" content="#d92332">
+  <title>الکتریکی اربطی | فروشگاه لوازم الکتریکی</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
-
 <body>
 
-  <header>
-    <h1>الکتریکی <span>اربطی</span></h1>
-    <p>مرکز فروش لوازم و تجهیزات الکتریکی</p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">ا</span>
+        <span class="brand-copy">
+          <strong>الکتریکی اربطی</strong>
+          <small>فروشگاه لوازم الکتریکی</small>
+        </span>
+      </a>
+      <a class="header-call" href="tel:09143121127">
+        تماس با فروشگاه
+      </a>
+    </div>
   </header>
 
-  <section class="hero">
-    <h2>به فروشگاه الکتریکی اربطی خوش آمدید</h2>
-    <p>کیفیت، تنوع و اعتماد در خرید تجهیزات برق</p>
-  </section>
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <span class="eyebrow">فروشگاه الکتریکی در گوگان</span>
+          <h1>
+            روشنایی خانه شما<br>
+            با <em>الکتریکی اربطی</em>
+          </h1>
+          <p>
+            انواع لوازم و تجهیزات الکتریکی را مشاهده کنید
+            و محصولات موردنظر خود را پیدا کنید.
+          </p>
+          <a class="hero-button" href="#shop">
+            مشاهده محصولات
+          </a>
+        </div>
+      </div>
+    </section>
 
-  <main class="container">
-    <h2 class="section-title">محصولات <span>فروشگاه</span></h2>
+    <section class="shop-section container" id="shop">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">ویترین فروشگاه</span>
+          <h2>محصولات فروشگاه</h2>
+          <p>محصول موردنظر خود را جست‌وجو کنید.</p>
+        </div>
 
-    <input
-      id="search"
-      class="search"
-      type="search"
-      placeholder="نام محصول موردنظر را جست‌وجو کنید..."
-    >
+        <div class="product-count">
+          <span id="count">۰</span>
+          <small>محصول</small>
+        </div>
+      </div>
 
-    <div id="categories"></div>
+      <div class="catalog-tools">
+        <label class="search-box" for="search">
+          <span>⌕</span>
+          <input
+            id="search"
+            type="search"
+            placeholder="نام محصول را جست‌وجو کنید..."
+            autocomplete="off"
+          >
+        </label>
 
-    <p id="count" class="count">در حال دریافت محصولات...</p>
+        <div class="category-area">
+          <span class="tool-label">دسته‌بندی محصولات</span>
+          <div id="categories" class="categories"></div>
+        </div>
+      </div>
 
-    <div id="products"></div>
+      <div id="products" class="products-grid" aria-live="polite"></div>
 
-    <p id="empty" hidden>محصولی پیدا نشد.</p>
+      <div id="empty" class="empty-state" hidden>
+        <h3>محصولی پیدا نشد!</h3>
+        <p>لطفاً عبارت جست‌وجو را تغییر دهید.</p>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <div class="container contact-inner">
+        <div class="contact-intro">
+          <span class="eyebrow">ارتباط با ما</span>
+          <h2>با ما در تماس باشید</h2>
+          <p>برای اطلاع از موجودی و قیمت محصولات تماس بگیرید.</p>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-item">
+            <strong>تلفن ثابت</strong>
+            <a href="tel:04134521517" dir="ltr">04134521517</a>
+          </div>
+
+          <div class="contact-item">
+            <strong>شماره همراه اول</strong>
+            <a href="tel:09143121127" dir="ltr">09143121127</a>
+          </div>
+
+          <div class="contact-item">
+            <strong>شماره همراه دوم</strong>
+            <a href="tel:09143050471" dir="ltr">09143050471</a>
+          </div>
+
+          <div class="contact-item">
+            <strong>آدرس فروشگاه</strong>
+            <p>
+              آذربایجان شرقی، گوگان، ابتدای خیابان معلم
+              از طرف بلوار
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <section class="contact">
-    <h2>ارتباط با الکتریکی اربطی</h2>
-    <p>تلفن ثابت: <a href="tel:04134521517">04134521517</a></p>
-    <p>موبایل: <a href="tel:09143121127">09143121127</a></p>
-    <p>موبایل: <a href="tel:09143050471">09143050471</a></p>
-    <p>آدرس: آذربایجان شرقی، گوگان، ابتدای خیابان معلم از طرف بلوار</p>
-  </section>
-
-  <footer>
-    © تمامی حقوق برای الکتریکی اربطی محفوظ است.
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong>الکتریکی اربطی</strong>
+      <span>گوگان، آذربایجان شرقی</span>
+      <span>تمامی حقوق محفوظ است.</span>
+    </div>
   </footer>
-
-  <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycby3XDt5t7JXcicmD4qLDejJNiXrucC8dqpZQJC8XOGvZVHzdr0BkvtQAugREO87BGc/exec";
-
-    const productsEl = document.getElementById("products");
-    const searchEl = document.getElementById("search");
-    const categoriesEl = document.getElementById("categories");
-    const countEl = document.getElementById("count");
-    const emptyEl = document.getElementById("empty");
-
-    let PRODUCTS = [];
-    let activeCategory = "همه";
-
-    function normalizeImageUrl(value) {
-      const url = String(value || "").trim();
-      if (!url) return "";
-
-      const match = url.match(/\/file\/d\/([^/?]+)/) ||
-                    url.match(/[?&]id=([^&]+)/);
-
-      if (match) {
-        const id = match[1] || match[2];
-        return "https://drive.google.com/uc?export=view&id=" +
-          encodeURIComponent(id);
-      }
-
-      return url;
-    }
-
-    function formatPrice(value) {
-      const number = Number(
-        String(value ?? "")
-          .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
-          .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
-          .replace(/[٬,،]/g, "")
-          .trim()
-      );
-
-      if (!value || !Number.isFinite(number)) {
-        return "تماس بگیرید";
-      }
-
-      return (number * 10).toLocaleString("fa-IR") + " ریال";
-    }
-
-    function createProductCard(product) {
-      const card = document.createElement("article");
-      card.className = "card";
-      card.addEventListener("click", () => openProduct(product));
-
-      const photo = document.createElement("div");
-      photo.className = "photo";
-      photo.textContent = "⚡";
-
-      if (product.image) {
-        const img = document.createElement("img");
-        img.alt = product.name;
-        img.src = normalizeImageUrl(product.image);
-
-        img.onload = () => {
-          photo.textContent = "";
-          photo.appendChild(img);
-        };
-
-        img.onerror = () => {
-          img.remove();
-          photo.textContent = "⚡";
-        };
-      }
-
-      const info = document.createElement("div");
-      info.className = "info";
-
-      const name = document.createElement("h3");
-      name.textContent = product.name;
-
-      const desc = document.createElement("div");
-      desc.className = "desc";
-      desc.textContent = product.description || " ";
-
-      const bottom = document.createElement("div");
-      bottom.className = "bottom";
-
-      const price = document.createElement("span");
-      price.className = "price";
-      price.textContent = formatPrice(product.price);
-
-      const stock = document.createElement("span");
-      stock.className = "stock";
-      stock.textContent = product.stock || "موجود";
-
-      bottom.append(price, stock);
-      info.append(name, desc, bottom);
-      card.append(photo, info);
-
-      return card;
-    }
-
-    function render() {
-      const query = searchEl.value.trim().toLowerCase();
-
-      const filtered = PRODUCTS.filter(product => {
-        const categoryMatch =
-          activeCategory === "همه" ||
-          product.category === activeCategory;
-
-        const text = (
-          product.name + " " +
-          product.description + " " +
-          product.fullDescription
-        ).toLowerCase();
-
-        return categoryMatch && text.includes(query);
-      });
-
-      productsEl.innerHTML = "";
-
-      filtered.forEach(product => {
-        productsEl.appendChild(createProductCard(product));
-      });
-
-      countEl.textContent =
-        filtered.length.toLocaleString("fa-IR") + " محصول";
-
-      emptyEl.hidden = filtered.length !== 0;
-    }
-
-    function createCategories() {
-      categoriesEl.innerHTML = "";
-
-      const categories = [
-        "همه",
-        ...new Set(PRODUCTS.map(p => p.category).filter(Boolean))
-      ];
-
-      categories.forEach(category => {
-        const button = document.createElement("button");
-        button.className =
-          "cat" + (category === activeCategory ? " active" : "");
-        button.textContent = category;
-
-        button.addEventListener("click", () => {
-          activeCategory = category;
-          createCategories();
-          render();
-        });
-
-        categoriesEl.appendChild(button);
-      });
-    }
-
-    function openProduct(product) {
-      const overlay = document.createElement("div");
-
-      overlay.style.cssText =
-        "position:fixed;inset:0;z-index:9999;" +
-        "background:#0009;display:flex;align-items:center;" +
-        "justify-content:center;padding:15px;overflow:auto;";
-
-      const box = document.createElement("div");
-
-      box.style.cssText =
-        "background:white;width:100%;max-width:500px;" +
-        "max-height:90vh;overflow:auto;border-radius:14px;" +
-        "padding:20px;";
-
-      const close = document.createElement("button");
-      close.textContent = "بستن ✕";
-      close.style.cssText =
-        "background:#d71920;color:white;border:0;" +
-        "padding:9px 16px;border-radius:8px;cursor:pointer;";
-      close.onclick = () => overlay.remove();
-
-      const name = document.createElement("h2");
-      name.textContent = product.name;
-      name.style.margin = "15px 0";
-
-      const image = document.createElement("img");
-      image.alt = product.name;
-      image.src = normalizeImageUrl(product.image);
-      image.style.cssText =
-        "width:100%;height:230px;object-fit:contain;";
-
-      if (!product.image) image.hidden = true;
-      image.onerror = () => image.hidden = true;
-
-      const price = document.createElement("h3");
-      price.textContent = formatPrice(product.price);
-      price.style.color = "#d71920";
-
-      const stock = document.createElement("p");
-      stock.textContent = "وضعیت: " + (product.stock || "موجود");
-
-      const desc = document.createElement("p");
-      desc.textContent =
-        "توضیحات: " + (product.description || "ثبت نشده است.");
-
-      const full = document.createElement("p");
-      full.textContent =
-        "مشخصات کامل: " +
-        (product.fullDescription || "ثبت نشده است.");
-
-      box.append(close, image, name, price, stock, desc, full);
-      overlay.appendChild(box);
-
-      overlay.addEventListener("click", event => {
-        if (event.target === overlay) overlay.remove();
-      });
-
-      document.body.appendChild(overlay);
-    }
-
-    window.receiveArbatiProducts = function(data) {
-      if (!Array.isArray(data)) {
-        countEl.textContent = "اطلاعات محصولات معتبر نیست.";
-        return;
-      }
-
-      PRODUCTS = data.map(p => ({
-        name: String(p.name || "").trim(),
-        category: String(p.category || "").trim(),
-        price: p.price,
-        stock: String(p.availability || "موجود").trim(),
-        image: String(p.image || "").trim(),
-        description: String(p.description || "").trim(),
-        fullDescription: String(p.fullDescription || "").trim()
-      })).filter(p => p.name);
-
-      createCategories();
-      render();
-    };
-
-    searchEl.addEventListener("input", render);
-
-    const script = document.createElement("script");
-    script.src = API_URL + "?callback=receiveArbatiProducts";
-
-    script.onerror = () => {
-      countEl.textContent = "دریافت محصولات ناموفق بود. اتصال را بررسی کنید.";
-    };
-
-    document.body.appendChild(script);
-  </script>
 
 </body>
 </html>
